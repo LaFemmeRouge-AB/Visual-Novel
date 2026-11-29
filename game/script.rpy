@@ -14,11 +14,13 @@ define s = Character("Sandy")
 define j = Character("Jasper")
 define c = Character("Chiron")
 define ma = Character("Manuela")
+define z = Character("Zach")
 
 default know_jasper = False
 default know_oli = False
 default know_grace = False
 default know_addy = False
+default claimed = False
 
 transform fullscreen:
     xysize (config.screen_width, config.screen_height)
@@ -535,15 +537,15 @@ label start:
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
             scene sitout
             hide Sammy Games
-            show Gus
-            g "You sitting out too?"
+            show Zachz
+            z "You sitting out too?"
             m "Yeah, I guess so."
-            g "I get that. I hurt my leg so I'm out."
+            z "I get that. I hurt my leg so I'm out."
             g "Oh! The bands about to pass by, are you planning to join them?"
             menu:
                 "Do you want to join the bands?"
                 "Yes":
-                    g "Woah, okay. HEY GUYS! NEW KID WANTS TO JOIN!"
+                    z "Woah, okay. HEY GUYS! NEW KID WANTS TO JOIN!"
                     show Sandy:
                         at xalign 0.2
                     s "OF COURSE! FOLLOW US!"
@@ -557,6 +559,39 @@ label start:
                     m "Yup!"
                     g "Moriah... there's a sign over your head?"
                     m "OH MY GOD, OH MY GOD, OH MY GOD."
+                    g "MORIAH YOU'RE APPOLLO'S!!!!"
+                    g "YAYYYY! I KNEW IT!"
+                    M "WOAH WHAT DO I DO NOW?"
+                    g "ONCE THE GAMES OVER I'LL BRING YOU TO OUR CABIN!"
+                    # WHITEOUT
+                    $ claimed = true
+                "No":
+                    z "Fair, musics never been my thing either."
+                    z "What'd you do today?"
+                    m "Just class and stuff."
+                    if know_jasper:
+                        "{i}Oh my god... I forgot I have to help Jasper with his poster.{i}"
+                        menu:
+                            "Stay with Gus at the game?":
+                                z "Let's watch!"
+                                # WHITEOUT
+                            "Help Jasper?":
+                                m "I'm so sorry, I got to go help someone."
+                                z "Alright bye!"
+                                scene Main Camp
+                                show Jasper happy
+                                j "Hey Moriah! Just in time!"
+                                m "Hey! Sorry, a bit out of breath, ran here."
+                                j "No worries, haha! Help me here."
+                                # MINIGAMEEEE
+                                j "Moriah... there's something over your head!"
+                                m "WOAH OH MY GOD! DOES THIS MEAN I'M FINALLY CLAIMED?"
+                                j "YES THIS IS AMAZING!!!"
+                                j "AFTER THE GAME FIND GRACE AND OLI! THEY'LL HELP YOU!"
+                                # whiteout
+                                $ claimed = true
+        
+
 
 
 
