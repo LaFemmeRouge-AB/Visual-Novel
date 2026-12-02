@@ -530,9 +530,63 @@ label start:
         "Defense":
             s "Alright, you stay back and protect the flag with the rest."
             s "Take a sword."
+            m "Got it!"
+            s "You can go join Manuela."
+            scene defense
+            show Manuela defense:
+            ma "Hey new kid! You defense!"
+            m "Yeah I am!"
+            ma "Awesome! I need all the help I can get."
+            ma "Most of the other defense kids decided they were gonna become a traveling band or something."
+            ma "I don't know man, Apollo kids I guess."
+            ma "The games started, get ready."
+            m "What do I need to do?"
+            ma "Just be prepared to fight. Have you taken a sword class?"
+            m "No????"
+            ma "...Sammy didn't ask before handing you a sword...?"
+            m "Not really."
+            ma "Got it... got it. Just be prepared. They aren't allowed to maim."
+            m "That was a risk??"
+            ma "You'd be surprised."
+            #whiteout
+            ma "Moriah, people! You get Cate, the brown haired one, I'll get Ellie!"
+            # MINIGAMEEEE
+            ma "MORIAH! LOOK UP!"
+            ma "YOUR SYMBOL!"
+            ma "YOU'RE AN APOLLO KID!"
+            ma "FIND GRACE AFTER SHE'LL SHOW YOU WHAT TO DO!"
+        
+
+
+
+
         "Offense":
             s "Eager, alright! Grab a bow and arrow, and head up with Addy."
             s "I'll be right behind you once the game starts."
+            scene offense 
+            show Addy offense
+            a "Hey Moriah!!"
+            m "Samantha sent me here?"
+            a "Got it, grab a weapon."
+            # BOW AND ARROW NOTIF
+            a "Alright, let's go!"
+            a "The game is starting, just remember no maiming. All arrows are safe so you're in the clear mostly. Just be careful."
+            scene defense
+            a "You take the left!"
+            #BOW AND ARROW MINIGAME!!!
+            a "MORIAH! YOUR SYMBOL!"
+            a "OH MY GOD! LOOK UP!"
+            m "WOAH!"
+            a "YOU'RE AN APOLLO KID!"
+            a "I KNEW IT!"
+            a "FIND GRACE AND OLI AFTER THE GAME! THEY'LL SHOW YOU WHERE TO GO!"
+            $ claimed = true
+            # WHITEOUT
+
+
+
+
+
         "Can I sit out?":
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
             scene sitout
@@ -575,7 +629,7 @@ label start:
                             "Stay with Gus at the game?":
                                 z "Let's watch!"
                                 # WHITEOUT
-                            "Help Jasper?":
+                            "Help Jasper?" if know_jasper:
                                 m "I'm so sorry, I got to go help someone."
                                 z "Alright bye!"
                                 scene Main Camp
@@ -592,6 +646,28 @@ label start:
                                 $ claimed = true
         
 
+    scene Main Camp
+
+    scene Main Camp
+    show Grace happy:
+        at xalign 0.2
+    show Oli happy:
+        at xalign 0.8
+    o "Hey! I heard you got claimed? Our dad?"
+    m "Yeah! I'm an Apollo kid!"
+    g "YAYYYYY! I KNEW IT!"
+    g "Here follow me to our cabin! It's so cool."
+    scene Apollo Cabin Inside
+    show Grace happy:
+        at xalign 0.2
+    show Oli happy:
+        at xalign 0.8
+    g "After the war there's not many of us, but there's your bunk!"
+    o "Yeah.... Anyway! Most kids are out celebrating, but we thought this was more important."
+    o "You'll meet the rest of the cabin later!"
+    g "Anyway, everyone will be back soon, you must be tired you can go to bed."
+    m "Got it! Thanks!"
+    # ENDDDD GAMEEE
 
 
 
