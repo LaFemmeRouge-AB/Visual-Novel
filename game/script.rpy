@@ -16,6 +16,8 @@ define c = Character("Chiron")
 define ma = Character("Manuela")
 define z = Character("Zach")
 
+define white_fade = Fade(0.5, 0.0, 0.5, color="#fff")
+
 default know_jasper = False
 default know_oli = False
 default know_grace = False
@@ -51,7 +53,7 @@ label start:
 
     hide Chiron
 
-    scene Hermes Beds
+    scene hermes cabin at fullscreen
 
     m "Uh is there a head counselor here?"
 
@@ -166,7 +168,7 @@ label start:
 
     a "And here's the stables."
 
-    scene main camp
+    scene main camp at fullscreen
 
     show Addy Guide
 
@@ -197,13 +199,13 @@ label start:
         "Go with her to the wall?":
             m "Can I come with?"
             a "For sure!"
-            scene Wall
+            scene wall at fullscreen
             #Add minigame.
 
 
         "Go to Apollo Cabin?":
             hide Addy
-            scene Apollo Cabin
+            scene apollo exterior at fullscreen
             show Oli argue:
                 xalign 0.8
             show Grace argue:
@@ -263,7 +265,7 @@ label start:
 
         "Explore the camp?":
             hide Addy
-            scene Main Camp
+            scene main camp at fullscreen
             show jasper sad
             j "AH!!!!!"
             m "Are you okay??"
@@ -283,14 +285,15 @@ label start:
                     $ know_jasper = True
                     #NOTIFICATION and variable
                     m "Moriah! Unclaimed for now."
-                    #White out and later
+                    scene Main Camp at fullscreen with white_fade
+                    show jasper happy
                     j "Well! That's all for now, but I really appreciate your help!"
                     j "I hope to see you tomorrow!"
                 "Oh. Well I wish you luck!.":
                     show jasper sad
                     j "Thanks. I'll see you later then."
 
-    scene Dinner
+    scene Dining Pavillion at fullscreen with white_fade
     show Addy food:
         xalign 0.2
     a "Heyyyyy! How was your day?"
@@ -314,8 +317,7 @@ label start:
     m "The campfire? What campfire?"
     ad "Oh, every day after dinner we do a campfire. To promote bonding or something."
     m "Good to know"
-    # TIME SKIPPPPPPPPPPP
-    scene campfire
+    scene campfire at fullscreen with white_fade
     show Addy happy:
         xalign 0.2
     show Adrien happy:
@@ -358,16 +360,13 @@ label start:
     c 'NOT THE SONG, GRACE.'
     g "Right, sorry."
     g "{i}This land is Minos' land---{i}"
-    # TIME SKIPPPPPP
 
-    scene Hermes beds
+    scene hermes cabin with white_fade
     show Addy sleep
     a "Alright, you can sleep over there. Me and Adrien are up in the bunks if you need us."
     m "Got it! Goodnight!!!"
-    
-    # TIME SKIPPPPP
 
-    scene Hermes beds
+    scene hermes cabin at fullscreen with white_fade
     "{i}Loud commotion and moving as everyone wakes up.{i}"
     m "urghhhhh."
     show Addy happy:
@@ -383,7 +382,7 @@ label start:
     m "{i}Guess it's time to get up then.{i}"
 
 
-    scene Dining pavillion
+    scene dining pavillion at fullscreen
         #Make IF MET BLANK
     menu:
         "Where to sit?"
@@ -391,7 +390,8 @@ label start:
             show Addy food
             a "Hey nice to see you again!"
             a "You can grab food over there."
-            #Whiteout
+            scene dining pavillion at fullscreen with white_fade
+            show Addy food
             m "What are we doing today?"
             a "Well, in a bit we'll be heading to the ampitheater for Ancient Greek."
             a "Oh! And tonight we have the camp capture the flag."
@@ -464,7 +464,7 @@ label start:
     c "Alright everyone!"
     c "I asked to take over class for today, I need to brush up on my Greek."
     c "Now, let's learn some basics."
-    #TIME SKIPPPPP
+    scene ampitheater at fullscreen with white_fade 
     c "Test time!!!"
     c "How do you say 'How are you?'?"
     menu:
@@ -518,7 +518,7 @@ label start:
     m "Not really..."
     a "Haha no worries, you'll get the hang of it."
     a "Follow me, we gotta go get prepared."
-    scene forest
+    scene forest at fullscreen with white_fade
     show Sammy Games
     s "ALRIGHT GUYS."
     s "WE ARE GOING TO RULE THIS CAPTURE THE FLAG."
@@ -532,8 +532,8 @@ label start:
             s "Take a sword."
             m "Got it!"
             s "You can go join Manuela."
-            scene defense
-            show Manuela defense:
+            scene defense at fullscreen
+            show Manuela defense
             ma "Hey new kid! You defense!"
             m "Yeah I am!"
             ma "Awesome! I need all the help I can get."
@@ -548,13 +548,15 @@ label start:
             ma "Got it... got it. Just be prepared. They aren't allowed to maim."
             m "That was a risk??"
             ma "You'd be surprised."
-            #whiteout
+            scene defense at fullscreen with white_fade 
+            show Manuela defense
             ma "Moriah, people! You get Cate, the brown haired one, I'll get Ellie!"
             # MINIGAMEEEE
             ma "MORIAH! LOOK UP!"
             ma "YOUR SYMBOL!"
             ma "YOU'RE AN APOLLO KID!"
             ma "FIND GRACE AFTER SHE'LL SHOW YOU WHAT TO DO!"
+            $ claimed = True
         
 
 
@@ -563,7 +565,7 @@ label start:
         "Offense":
             s "Eager, alright! Grab a bow and arrow, and head up with Addy."
             s "I'll be right behind you once the game starts."
-            scene offense 
+            scene offense at fullscreen
             show Addy offense
             a "Hey Moriah!!"
             m "Samantha sent me here?"
@@ -571,7 +573,7 @@ label start:
             # BOW AND ARROW NOTIF
             a "Alright, let's go!"
             a "The game is starting, just remember no maiming. All arrows are safe so you're in the clear mostly. Just be careful."
-            scene defense
+            scene defense at fullscreen
             a "You take the left!"
             #BOW AND ARROW MINIGAME!!!
             a "MORIAH! YOUR SYMBOL!"
@@ -580,8 +582,7 @@ label start:
             a "YOU'RE AN APOLLO KID!"
             a "I KNEW IT!"
             a "FIND GRACE AND OLI AFTER THE GAME! THEY'LL SHOW YOU WHERE TO GO!"
-            $ claimed = true
-            # WHITEOUT
+            $ claimed = True
 
 
 
@@ -589,7 +590,7 @@ label start:
 
         "Can I sit out?":
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
-            scene sitout
+            scene sitting out at fullscreen
             hide Sammy Games
             show Zachz
             z "You sitting out too?"
@@ -604,8 +605,7 @@ label start:
                         at xalign 0.2
                     s "OF COURSE! FOLLOW US!"
                     hide Gus
-                    # WHITEOUT
-                    scene forest
+                    scene forest at fullscreen with white_fade
                     show Sandy
                     show Grace:
                         at xalign 0.8
@@ -617,8 +617,7 @@ label start:
                     g "YAYYYY! I KNEW IT!"
                     M "WOAH WHAT DO I DO NOW?"
                     g "ONCE THE GAMES OVER I'LL BRING YOU TO OUR CABIN!"
-                    # WHITEOUT
-                    $ claimed = true
+                    $ claimed = True
                 "No":
                     z "Fair, musics never been my thing either."
                     z "What'd you do today?"
@@ -628,11 +627,10 @@ label start:
                         menu:
                             "Stay with Gus at the game?":
                                 z "Let's watch!"
-                                # WHITEOUT
                             "Help Jasper?" if know_jasper:
                                 m "I'm so sorry, I got to go help someone."
                                 z "Alright bye!"
-                                scene Main Camp
+                                scene main camp at fullscreen
                                 show Jasper happy
                                 j "Hey Moriah! Just in time!"
                                 m "Hey! Sorry, a bit out of breath, ran here."
@@ -642,26 +640,23 @@ label start:
                                 m "WOAH OH MY GOD! DOES THIS MEAN I'M FINALLY CLAIMED?"
                                 j "YES THIS IS AMAZING!!!"
                                 j "AFTER THE GAME FIND GRACE AND OLI! THEY'LL HELP YOU!"
-                                # whiteout
-                                $ claimed = true
+                                $ claimed = True
         
 
-    scene Main Camp
-
-    scene Main Camp
+    scene main camp at fullscreen with white_fade 
     show Grace happy:
-        at xalign 0.2
+        xalign 0.2
     show Oli happy:
-        at xalign 0.8
+        xalign 0.8
     o "Hey! I heard you got claimed? Our dad?"
     m "Yeah! I'm an Apollo kid!"
     g "YAYYYYY! I KNEW IT!"
     g "Here follow me to our cabin! It's so cool."
-    scene Apollo Cabin Inside
+    scene apollo bunks at fullscreen with white_fade
     show Grace happy:
-        at xalign 0.2
+        xalign 0.2
     show Oli happy:
-        at xalign 0.8
+        xalign 0.8
     g "After the war there's not many of us, but there's your bunk!"
     o "Yeah.... Anyway! Most kids are out celebrating, but we thought this was more important."
     o "You'll meet the rest of the cabin later!"
