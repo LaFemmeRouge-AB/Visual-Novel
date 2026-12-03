@@ -27,6 +27,7 @@ default claimed = False
 transform fullscreen:
     xysize (config.screen_width, config.screen_height)
     fit "cover"
+    yalign 0.95
 
 
 # The game starts here.
@@ -361,7 +362,7 @@ label start:
     g "Right, sorry."
     g "{i}This land is Minos' land---{i}"
 
-    scene hermes cabin with white_fade
+    scene hermes cabin at fullscreen with white_fade
     show Addy sleep
     a "Alright, you can sleep over there. Me and Adrien are up in the bunks if you need us."
     m "Got it! Goodnight!!!"
