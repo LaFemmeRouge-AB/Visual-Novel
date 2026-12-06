@@ -23,6 +23,7 @@ default know_oli = False
 default know_grace = False
 default know_addy = False
 default claimed = False
+default unclaimed = False
 
 transform fullscreen:
     xysize (config.screen_width, config.screen_height)
@@ -38,7 +39,7 @@ label start:
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
 
-    scene front camp at fullscreen
+    scene front of camp at fullscreen
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
@@ -58,7 +59,7 @@ label start:
 
     m "Uh is there a head counselor here?"
 
-    # Animation here !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    "{i}THUD{i}"
 
     a "Ow..."
 
@@ -137,7 +138,7 @@ label start:
 
     a "If you follow me along here, I can show you the camp."
 
-    scene pavillion front
+    scene dining pavillion
 
     show Addy Guide
 
@@ -286,7 +287,7 @@ label start:
                     $ know_jasper = True
                     #NOTIFICATION and variable
                     m "Moriah! Unclaimed for now."
-                    scene Main Camp at fullscreen with white_fade
+                    scene main camp at fullscreen with white_fade
                     show jasper happy
                     j "Well! That's all for now, but I really appreciate your help!"
                     j "I hope to see you tomorrow!"
@@ -294,7 +295,7 @@ label start:
                     show jasper sad
                     j "Thanks. I'll see you later then."
 
-    scene Dining Pavillion at fullscreen with white_fade
+    scene dining pavillion at fullscreen with white_fade
     show Addy food:
         xalign 0.2
     a "Heyyyyy! How was your day?"
@@ -466,6 +467,7 @@ label start:
     c "I asked to take over class for today, I need to brush up on my Greek."
     c "Now, let's learn some basics."
     scene ampitheater at fullscreen with white_fade 
+    show Chiron
     c "Test time!!!"
     c "How do you say 'How are you?'?"
     menu:
@@ -593,7 +595,7 @@ label start:
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
             scene sitting out at fullscreen
             hide Sammy Games
-            show Zachz
+            show Zach
             z "You sitting out too?"
             m "Yeah, I guess so."
             z "I get that. I hurt my leg so I'm out."
@@ -603,13 +605,13 @@ label start:
                 "Yes":
                     z "Woah, okay. HEY GUYS! NEW KID WANTS TO JOIN!"
                     show Sandy:
-                        at xalign 0.2
+                        xalign 0.2
                     s "OF COURSE! FOLLOW US!"
-                    hide Gus
+                    hide Zach
                     scene forest at fullscreen with white_fade
                     show Sandy
                     show Grace:
-                        at xalign 0.8
+                        xalign 0.8
                     g "Here to cheer us on?"
                     m "Yup!"
                     g "Moriah... there's a sign over your head?"
@@ -626,8 +628,9 @@ label start:
                     if know_jasper:
                         "{i}Oh my god... I forgot I have to help Jasper with his poster.{i}"
                         menu:
-                            "Stay with Gus at the game?":
+                            "Stay with Zach at the game?":
                                 z "Let's watch!"
+                                $ unclaimed = True
                             "Help Jasper?" if know_jasper:
                                 m "I'm so sorry, I got to go help someone."
                                 z "Alright bye!"
@@ -644,32 +647,47 @@ label start:
                                 $ claimed = True
         
 
-    scene main camp at fullscreen with white_fade 
-    show Grace happy:
-        xalign 0.2
-    show Oli happy:
-        xalign 0.8
-    o "Hey! I heard you got claimed? Our dad?"
-    m "Yeah! I'm an Apollo kid!"
-    g "YAYYYYY! I KNEW IT!"
-    g "Here follow me to our cabin! It's so cool."
-    scene apollo bunks at fullscreen with white_fade
-    show Grace happy:
-        xalign 0.2
-    show Oli happy:
-        xalign 0.8
-    g "After the war there's not many of us, but there's your bunk!"
-    o "Yeah.... Anyway! Most kids are out celebrating, but we thought this was more important."
-    o "You'll meet the rest of the cabin later!"
-    g "Anyway, everyone will be back soon, you must be tired you can go to bed."
-    m "Got it! Thanks!"
-    # ENDDDD GAMEEE
+    if claimed:
+        jump claimedending
+    else:
+        jump unclaimedending
+
+    if claimed:
+        label claimedending:
+        scene main camp at fullscreen with white_fade 
+        show Grace happy:
+            xalign 0.2
+        show Oli happy:
+            xalign 0.8
+        o "Hey! I heard you got claimed? Our dad?"
+        m "Yeah! I'm an Apollo kid!"
+        g "YAYYYYY! I KNEW IT!"
+        g "Here follow me to our cabin! It's so cool."
+        scene apollo bunks at fullscreen with white_fade
+        show Grace happy:
+            xalign 0.2
+        show Oli happy:
+            xalign 0.8
+        g "After the war there's not many of us, but there's your bunk!"
+        o "Yeah.... Anyway! Most kids are out celebrating, but we thought this was more important."
+        o "You'll meet the rest of the cabin later!"
+        g "Anyway, everyone will be back soon, you must be tired you can go to bed."
+        m "Got it! Thanks!"
+        # ENDDDD GAMEEE
 
 
-
-
-
-
-    # This ends the game.
+    if unclaimed:
+        label unclaimedending:
+        scene main camp at fullscreen with white_fade
+        show Zach
+        z "Well there's your first capture the flag."
+        z "You should participate next time it's really fun."
+        hide Zach
+        show Addy offense
+        z "Heyyy! How was the game?"
+        m "I sat out."
+        a "Awww that's a shame, it's my favourite part of camp, also the most common to be claimed."
+        a "Anyway, I'm gonna head to bed, goodnight!"
+        # END GAMEEEE
 
     return
