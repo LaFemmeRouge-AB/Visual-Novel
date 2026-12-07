@@ -30,6 +30,10 @@ transform fullscreen:
     fit "cover"
     yalign 0.95
 
+transform normal: 
+    zoom 0.5
+
+
 
 # The game starts here.
 
@@ -195,8 +199,6 @@ label start:
     
     a "Au revoir mon ami. I'll catch you for dinner tonight? I gotta head to the wall."
 
-    #Add the these choices will have consequences
-
     menu:
         "Go with her to the wall?":
             m "Can I come with?"
@@ -276,7 +278,6 @@ label start:
             j "I'm supposed to make the poster for like motivation for my cabin, but Capture the Flag is tomorrow and I still haven't finished."
             menu:
                 "What to say?"
-                #This action will have consequences later in the game.
                 "I can help you!":
                     show jasper happy
                     j "Really? Thanks!"
@@ -385,7 +386,6 @@ label start:
 
 
     scene dining pavillion at fullscreen
-        #Make IF MET BLANK
     menu:
         "Where to sit?"
         "Hermes Cabin?":
@@ -595,7 +595,9 @@ label start:
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
             scene sitting out at fullscreen
             hide Sammy Games
-            show Zach
+            show zachary:
+                zoom 0.75
+                center
             z "You sitting out too?"
             m "Yeah, I guess so."
             z "I get that. I hurt my leg so I'm out."
@@ -607,7 +609,7 @@ label start:
                     show Sandy:
                         xalign 0.2
                     s "OF COURSE! FOLLOW US!"
-                    hide Zach
+                    hide zachary
                     scene forest at fullscreen with white_fade
                     show Sandy
                     show Grace:
@@ -679,10 +681,12 @@ label start:
     if unclaimed:
         label unclaimedending:
         scene main camp at fullscreen with white_fade
-        show Zach
+        show zachary:
+            zoom 0.5
+            center
         z "Well there's your first capture the flag."
         z "You should participate next time it's really fun."
-        hide Zach
+        hide zachary
         show Addy offense
         z "Heyyy! How was the game?"
         m "I sat out."
