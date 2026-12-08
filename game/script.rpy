@@ -3,10 +3,8 @@
 # Declare characters used by this game. The color argument colorizes the
 # name of the character.
 
-define l = Character("Lauren")
 define a = Character("Addy")
 define ad = Character("Adrien")
-define e = Character("Ellie")
 define g = Character("Grace")
 define m = Character("Moriah")
 define o = Character("Oli")
@@ -31,7 +29,8 @@ transform fullscreen:
     yalign 0.95
 
 transform normal: 
-    zoom 0.5
+    zoom 0.75
+    center
 
 
 
@@ -49,7 +48,7 @@ label start:
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
 
-    show Chiron
+    show chiron
 
     # These display lines of dialogue.
 
@@ -74,27 +73,27 @@ label start:
     menu welcome:
         "What to say?"
         "Are you the head counselor?":
-            show Addy disheveled
+            show addy disheveled at normal
             a "Yeah, sorry. Normally I'm a bit more... up. New camper?"
             menu:
                 "What to say?"
                 "Yeah? Chiron told me to come up.":
-                    show Addy Excited
+                    show addy happy at normal
                     a "Oh okay cool. Well, welcome to Camp Halfblood!"
                 "Yeah...":
-                    show Addy Excited
+                    show addy happy at normal
                     a "Great! Welcome to Camp Halfblood. Your home for the summer... or... more."
                         
         "Am I in the wrong place?":
-            show Addy disheveled
+            show addy disheveled at normal
             a "Well if you're looking for Hermes Cabin, you're right."
             menu:
                 "What to say?"
                 "Oh then yeah... are you the head counselor?":
-                    show Addy Excited
+                    show addy happy at normal
                     a "Indeed I am. Welcome to Camp Halfblood!"
                 "Yes, sorry, I'm new here.":
-                    show Addy Excited
+                    show addy happy at normal
                     a "Oh then welcome! I'm the head counselor for Hermes!"
 
 
@@ -103,7 +102,7 @@ label start:
 
     a "You're in luck. I'm the best one. Don't tell anyone I said that..."
     
-    show Addy Neutral
+    show addy happy at normal
 
     a "My name is Addy. A daughter of Hermes. I stay here all year."
 
@@ -142,15 +141,15 @@ label start:
 
     a "If you follow me along here, I can show you the camp."
 
-    scene dining pavillion
+    scene dining pavillion at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
 
     a "This is the dining pavillion, each cabin has their table."
 
     scene big house at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
     
     a "This is where Chiron and our camp director lives, Dionysus."
 
@@ -158,25 +157,25 @@ label start:
 
     scene combat area at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
 
     a "This is where our arena, climbing wall, and archery range are."
 
     scene forest at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
 
     a "Of course, this is the forest. We have Canoe Lake and a beach a little past here."
 
     scene stables at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
 
     a "And here's the stables."
 
     scene main camp at fullscreen
 
-    show Addy Guide
+    show addy guide at normal
 
     a "And that's the end of our tour."
 
@@ -208,11 +207,11 @@ label start:
 
 
         "Go to Apollo Cabin?":
-            hide Addy
+            hide addy
             scene apollo exterior at fullscreen
-            show Oli argue:
+            show oli argue at normal:
                 xalign 0.8
-            show Grace argue:
+            show grace argue at normal:
                 xalign 0.2
             o "Dude, shut up. You don't even know what you're talking about."
             g "No, I'm completely right!"
@@ -220,19 +219,19 @@ label start:
             menu:
                 "What to say?"
                 "Chik fil a, for sure.":
-                    show grace happy:
+                    show grace happy at normal:
                         xalign 0.2
                     g "I WAS RIGHT!"
                     o "That's one opinion."
                 "In n Out is better.":
-                    show grace sad:
+                    show grace argue at normal:
                         xalign 0.2
                     g "Fine. You win this time."
                     o "Knew it."
 
-            show Oli Happy:
+            show oli happy at normal:
                 xalign 0.8
-            show grace happy:
+            show grace happy at normal:
                 xalign 0.2
             
             $ know_grace = True
@@ -261,16 +260,14 @@ label start:
 
             m "I'll keep that in mind. Thanks!"
 
-            show grace wink
-
             g "You'll also find that he has the most kids.... Our dad is very active. Let's say."
 
             o "Ignore her. Anyway, we gotta get to training. We'll see you for dinner!!!"
 
         "Explore the camp?":
-            hide Addy
+            hide addy
             scene main camp at fullscreen
-            show jasper sad
+            show jasper sad at normal
             j "AH!!!!!"
             m "Are you okay??"
             j "NO! I don't think I can finish my stupid poster today."
@@ -279,7 +276,7 @@ label start:
             menu:
                 "What to say?"
                 "I can help you!":
-                    show jasper happy
+                    show jasper happy at normal
                     j "Really? Thanks!"
                     m "Of course! What can I do?"
                     j "Well, right now you can help me colour, and if you wanna come tomorrow, you could help me put it up? I really need someone to help me hang it."
@@ -289,21 +286,21 @@ label start:
                     #NOTIFICATION and variable
                     m "Moriah! Unclaimed for now."
                     scene main camp at fullscreen with white_fade
-                    show jasper happy
+                    show jasper happy at normal
                     j "Well! That's all for now, but I really appreciate your help!"
                     j "I hope to see you tomorrow!"
                 "Oh. Well I wish you luck!.":
-                    show jasper sad
+                    show jasper sad at normal
                     j "Thanks. I'll see you later then."
 
     scene dining pavillion at fullscreen with white_fade
-    show Addy food:
+    show addy food at normal:
         xalign 0.2
     a "Heyyyyy! How was your day?"
     m "Pretty good!"
     a "Awesome! Well, welcome to the dining pavillion, you can grab your food over there."
     a "The rest of Hermes cabin will meet up with us soon."
-    show Adrien food:
+    show adrien food at normal:
         xalign 0.8
     ad "Yello!"
     ad "Woah new kid. Didn't know we associated with that type."
@@ -316,18 +313,18 @@ label start:
     ad "Right, right. Oppressing the speech of the youth, I see how it is."
     m "Wowwwww, that's low."
     a "Oh whatever, I'm leaving. I'll see ya at the campfire."
-    hide Addy food
+    hide addy food at normal
     m "The campfire? What campfire?"
     ad "Oh, every day after dinner we do a campfire. To promote bonding or something."
     m "Good to know"
     scene campfire at fullscreen with white_fade
-    show Addy happy:
-        xalign 0.2
-    show Adrien happy:
+    show addy happy at normal:
+        xalign 0.1
+    show adrien happy at normal:
         xalign 0.45
     m "So this is it?"
     ad "Yup!!!! We just like sing songs and talk and stuff."
-    show Manuela camp:
+    show manuela camp at normal:
         xalign 0.8
     ma "ADRIEN. I GOT TEA."
     ma "Woah new kid who dis?"
@@ -365,23 +362,24 @@ label start:
     g "{i}This land is Minos' land---{i}"
 
     scene hermes cabin at fullscreen with white_fade
-    show Addy sleep
+    show addy disheveled at normal
     a "Alright, you can sleep over there. Me and Adrien are up in the bunks if you need us."
     m "Got it! Goodnight!!!"
+
 
     scene hermes cabin at fullscreen with white_fade
     "{i}Loud commotion and moving as everyone wakes up.{i}"
     m "urghhhhh."
-    show Addy happy:
+    show addy happy at normal:
         xalign 0.2
-    show Adrien happy:
+    show adrien happy at normal:
         xalign 0.8
     a "Mornin' Sunshine. Rise and shine."
     ad "Addyyyyyyy. I'm hungryyyyyyy. Let's go."
     ad "Oh, Moriah, We'll see you at breakfast."
     a "Bye?"
-    hide Addy happy
-    hide Adrien happy
+    hide addy happy
+    hide adrien happy
     m "{i}Guess it's time to get up then.{i}"
 
 
@@ -389,22 +387,22 @@ label start:
     menu:
         "Where to sit?"
         "Hermes Cabin?":
-            show Addy food
+            show addy food at normal
             a "Hey nice to see you again!"
             a "You can grab food over there."
             scene dining pavillion at fullscreen with white_fade
-            show Addy food
+            show addy food at normal
             m "What are we doing today?"
             a "Well, in a bit we'll be heading to the ampitheater for Ancient Greek."
             a "Oh! And tonight we have the camp capture the flag."
             a "It's gonna be so fun. Trust me, you'll love it."
             m "Oh, okay cool!"
             a "I gotta go start gathering kids for Greek. See ya there soon!"
-            hide Addy food
+            hide addy food
         "Apollo Cabin?" if know_grace:
-            show Oli food:
+            show oli food at normal:
                 xalign 0.2
-            show grace food:
+            show grace food at normal:
                 xalign 0.8
             o "Woah, hey!"
             g "It's the newbie."
@@ -414,19 +412,19 @@ label start:
                 "Haven't experienced much yet.":
                     o "Okay, okay. Mature answer. You'll grow to like it."
                 "I love it, it's really amazing.":
-                    show grace happy:
+                    show grace happy at normal:
                         xalign 0.8
                     g "YES!!!!"
-            show grace food:
+            show grace food at normal:
                 xalign 0.8
-            show oli excited:
+            show oli excited at normal:
                 xalign 0.2
             o "Oh wait, if you're here did you get your cabin?"
             m "No, not yet. Still unclaimed."
-            show oli disapointed:
+            show oli disapointed at normal:
                 xalign 0.2
             g "That's alright! You'll figure it out eventually."
-            show oli food:
+            show oli food at normal:
                 xalign 0.2
             m "Yeahhhh, I guess so."
             o "What is Hermes cabin doing today?"
@@ -440,7 +438,7 @@ label start:
             hide oli food
 
         "Iris Cabin?" if know_jasper:
-            show jasper happy
+            show jasper happy at normal
             j "Hey there new friend!"
             m "Hey Jasper!!!"
             m "What's up?"
@@ -455,19 +453,19 @@ label start:
             m "Huh, nice!"
             j "Anyway, I gotta go. I'm pretty sure your next place to go is to the ampitheater for greek lessons."
             j "I think Iris and Hermes are there together right now."
-            hide jasper happy
+            hide jasper happy at normal
         "Skip breakfast?":
             scene ampitheater at fullscreen
     menu:
         "What to do?"
         "Go to the ampitheater for class?":
             scene ampitheater at fullscreen
-    show Chiron
+    show chiron at normal
     c "Alright everyone!"
     c "I asked to take over class for today, I need to brush up on my Greek."
     c "Now, let's learn some basics."
     scene ampitheater at fullscreen with white_fade 
-    show Chiron
+    show chiron at normal
     c "Test time!!!"
     c "How do you say 'How are you?'?"
     menu:
@@ -515,14 +513,14 @@ label start:
             c "Correct!"
     c "Now, I must go prepare for your guys' capture the flag. Bye!"
     hide Chiron
-    show Addy Neutral
+    show Addy happy at normal
     a "Hey Riah!"
     a "You ready for capture the flag?"
     m "Not really..."
     a "Haha no worries, you'll get the hang of it."
     a "Follow me, we gotta go get prepared."
     scene forest at fullscreen with white_fade
-    show Sammy Games
+    show sammy games at normal
     s "ALRIGHT GUYS."
     s "WE ARE GOING TO RULE THIS CAPTURE THE FLAG."
     s "EVERYONE KNOW WHAT TO DO?"
@@ -536,7 +534,7 @@ label start:
             m "Got it!"
             s "You can go join Manuela."
             scene defense at fullscreen
-            show Manuela defense
+            show manuela defense at normal
             ma "Hey new kid! You defense!"
             m "Yeah I am!"
             ma "Awesome! I need all the help I can get."
@@ -552,7 +550,7 @@ label start:
             m "That was a risk??"
             ma "You'd be surprised."
             scene defense at fullscreen with white_fade 
-            show Manuela defense
+            show Manuela defense at normal
             ma "Moriah, people! You get Cate, the brown haired one, I'll get Ellie!"
             # MINIGAMEEEE
             ma "MORIAH! LOOK UP!"
@@ -569,7 +567,7 @@ label start:
             s "Eager, alright! Grab a bow and arrow, and head up with Addy."
             s "I'll be right behind you once the game starts."
             scene offense at fullscreen
-            show Addy offense
+            show addy offense at normal
             a "Hey Moriah!!"
             m "Samantha sent me here?"
             a "Got it, grab a weapon."
@@ -594,10 +592,8 @@ label start:
         "Can I sit out?":
             s "Yeah... I guess.... You go sit with Zach then, up around Chiron. You can watch or whatever."
             scene sitting out at fullscreen
-            hide Sammy Games
-            show zachary:
-                zoom 0.75
-                center
+            hide sammy games
+            show zachary at normal
             z "You sitting out too?"
             m "Yeah, I guess so."
             z "I get that. I hurt my leg so I'm out."
@@ -606,13 +602,13 @@ label start:
                 "Do you want to join the bands?"
                 "Yes":
                     z "Woah, okay. HEY GUYS! NEW KID WANTS TO JOIN!"
-                    show Sandy:
+                    show sandy at normal:
                         xalign 0.2
                     s "OF COURSE! FOLLOW US!"
                     hide zachary
                     scene forest at fullscreen with white_fade
-                    show Sandy
-                    show Grace:
+                    show sandy
+                    show grace happy:
                         xalign 0.8
                     g "Here to cheer us on?"
                     m "Yup!"
@@ -637,7 +633,7 @@ label start:
                                 m "I'm so sorry, I got to go help someone."
                                 z "Alright bye!"
                                 scene main camp at fullscreen
-                                show Jasper happy
+                                show jasper happy
                                 j "Hey Moriah! Just in time!"
                                 m "Hey! Sorry, a bit out of breath, ran here."
                                 j "No worries, haha! Help me here."
@@ -657,18 +653,18 @@ label start:
     if claimed:
         label claimedending:
         scene main camp at fullscreen with white_fade 
-        show Grace happy:
+        show grace happy at normal:
             xalign 0.2
-        show Oli happy:
+        show oli happy at normal:
             xalign 0.8
         o "Hey! I heard you got claimed? Our dad?"
         m "Yeah! I'm an Apollo kid!"
         g "YAYYYYY! I KNEW IT!"
         g "Here follow me to our cabin! It's so cool."
         scene apollo bunks at fullscreen with white_fade
-        show Grace happy:
+        show grace happy at normal:
             xalign 0.2
-        show Oli happy:
+        show oli happy at normal:
             xalign 0.8
         g "After the war there's not many of us, but there's your bunk!"
         o "Yeah.... Anyway! Most kids are out celebrating, but we thought this was more important."
@@ -681,13 +677,13 @@ label start:
     if unclaimed:
         label unclaimedending:
         scene main camp at fullscreen with white_fade
-        show zachary:
+        show zachary at normal:
             zoom 0.5
             center
         z "Well there's your first capture the flag."
         z "You should participate next time it's really fun."
         hide zachary
-        show Addy offense
+        show addy offense at normal
         z "Heyyy! How was the game?"
         m "I sat out."
         a "Awww that's a shame, it's my favourite part of camp, also the most common to be claimed."
