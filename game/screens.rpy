@@ -292,45 +292,55 @@ screen navigation():
     hbox:
         style_prefix "navigation"
 
-        xpos gui.navigation_xpos
-        yalign 1.0
+        xalign 0.5
+        yalign 0.92
+        spacing 35
 
-        spacing gui.navigation_spacing
+        textbutton "START":
+            action Start()
+            xsize 200
+            ysize 100
+            text_size 28
+            text_color "#ffffff"
+            background "#333333cc"
+            hover_background "#777777"
+            text_xalign 0.5
+            text_yalign 0.5
 
-        if main_menu:
+        textbutton "LOAD":
+                action ShowMenu("load")
+                xsize 200
+                ysize 100
+                text_size 28
+                text_color "#ffffff"
+                background "#333333cc"
+                hover_background "#777777"
+                text_xalign 0.5
+                text_yalign 0.5
 
-            textbutton _("Start") action Start()
+        textbutton "SETTINGS":
+            action ShowMenu("preferences")
+            xsize 200
+            ysize 100
+            text_size 28
+            text_color "#ffffff"
+            background "#333333cc"
+            hover_background "#777777"
+            text_xalign 0.5
+            text_yalign 0.5
 
-        else:
+        textbutton "QUIT":
+            action Quit(confirm = True)
+            xsize 200
+            ysize 100
+            text_size 28
+            text_color "#ffffff"
+            background "#333333cc"
+            hover_background "#777777"
+            text_xalign 0.5
+            text_yalign 0.5
 
-            textbutton _("History") action ShowMenu("history")
-
-            textbutton _("Save") action ShowMenu("save")
-
-        textbutton _("Load") action ShowMenu("load")
-
-        textbutton _("Preferences") action ShowMenu("preferences")
-
-        if _in_replay:
-
-            textbutton _("End Replay") action EndReplay(confirm=True)
-
-        elif not main_menu:
-
-            textbutton _("Main Menu") action MainMenu()
-
-        textbutton _("About") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+        
 
 
 style navigation_button is gui_button
@@ -355,7 +365,16 @@ screen main_menu():
     ## This ensures that any other menu screen is replaced.
     tag menu
 
-    add gui.main_menu_background
+    add "main_menu_background.jpeg":
+        xysize (1920, 1080)
+
+    text "PERCY JACKSON VISUAL NOVEL":
+        xalign 0.5
+        yalign 0.12
+        size 115
+        font "fonts/Century.ttf"
+        color "#181717"
+        outlines [(3, "#3a3a3a", 0, 0)]
 
     ## This empty frame darkens the main menu.
     frame:
@@ -365,29 +384,11 @@ screen main_menu():
     ## contents of the main menu are in the navigation screen.
     use navigation
 
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
-
-
 style main_menu_frame is empty
 style main_menu_vbox is vbox
 style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
-
-style main_menu_frame:
-    xsize 420
-    yfill True
-
-    background "gui/overlay/main_menu.jpeg"
 
 style main_menu_vbox:
     xalign 1.0

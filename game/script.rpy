@@ -13,6 +13,7 @@ define j = Character("Jasper")
 define c = Character("Chiron")
 define ma = Character("Manuela")
 define z = Character("Zach")
+define sa = Character("Sammy")
 
 define white_fade = Fade(0.5, 0.0, 0.5, color="#fff")
 
@@ -513,7 +514,7 @@ label start:
             c "Correct!"
     c "Now, I must go prepare for your guys' capture the flag. Bye!"
     hide Chiron
-    show Addy happy at normal
+    show addy happy at normal
     a "Hey Riah!"
     a "You ready for capture the flag?"
     m "Not really..."
@@ -521,18 +522,18 @@ label start:
     a "Follow me, we gotta go get prepared."
     scene forest at fullscreen with white_fade
     show sammy games at normal
-    s "ALRIGHT GUYS."
-    s "WE ARE GOING TO RULE THIS CAPTURE THE FLAG."
-    s "EVERYONE KNOW WHAT TO DO?"
-    s "New kid?"
-    s "We have tons of people, wanna do defense, offense, or what?"
+    sa "ALRIGHT GUYS."
+    sa "WE ARE GOING TO RULE THIS CAPTURE THE FLAG."
+    sa "EVERYONE KNOW WHAT TO DO?"
+    sa "New kid?"
+    sa "We have tons of people, wanna do defense, offense, or what?"
     menu:
         "What are you choosing?"
         "Defense":
-            s "Alright, you stay back and protect the flag with the rest."
-            s "Take a sword."
+            sa "Alright, you stay back and protect the flag with the rest."
+            sa "Take a sword."
             m "Got it!"
-            s "You can go join Manuela."
+            sa "You can go join Manuela."
             scene defense at fullscreen
             show manuela defense at normal
             ma "Hey new kid! You defense!"
@@ -576,7 +577,7 @@ label start:
             a "The game is starting, just remember no maiming. All arrows are safe so you're in the clear mostly. Just be careful."
             scene defense at fullscreen
             a "You take the left!"
-            #BOW AND ARROW MINIGAME!!!
+            #MINIGAME
             a "MORIAH! YOUR SYMBOL!"
             a "OH MY GOD! LOOK UP!"
             m "WOAH!"
@@ -688,6 +689,8 @@ label start:
         m "I sat out."
         a "Awww that's a shame, it's my favourite part of camp, also the most common to be claimed."
         a "Anyway, I'm gonna head to bed, goodnight!"
-        # END GAMEEEE
+
+    scene end:
+        "THE ENDDDDD!"
 
     return
