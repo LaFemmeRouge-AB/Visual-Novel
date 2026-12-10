@@ -551,9 +551,11 @@ label start:
             m "That was a risk??"
             ma "You'd be surprised."
             scene defense at fullscreen with white_fade 
-            show Manuela defense at normal
-            ma "Moriah, people! You get Cate, the brown haired one, I'll get Ellie!"
-            # MINIGAMEEEE
+            show manuela defense at normal
+            ma "Moriah, people! You get Ellie, the brown haired one, I'll get Lauren!"
+            hide manuela
+            call fight_minigame
+            show manuela defense at normal
             ma "MORIAH! LOOK UP!"
             ma "YOUR SYMBOL!"
             ma "YOU'RE AN APOLLO KID!"
@@ -577,7 +579,9 @@ label start:
             a "The game is starting, just remember no maiming. All arrows are safe so you're in the clear mostly. Just be careful."
             scene defense at fullscreen
             a "You take the left!"
-            #MINIGAME
+            hide addy offense
+            call fight_minigame
+            show addy offense at normal
             a "MORIAH! YOUR SYMBOL!"
             a "OH MY GOD! LOOK UP!"
             m "WOAH!"
