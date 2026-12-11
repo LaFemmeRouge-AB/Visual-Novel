@@ -203,8 +203,13 @@ label start:
         "Go with her to the wall?":
             m "Can I come with?"
             a "For sure!"
-            scene wall at fullscreen
-            #Add minigame.
+            scene wall at fullscreen with white_fade
+            show addy happy
+            a "Okay so you just gotta climb here, here, and here, got it?"
+            a "Watch out for the lava."
+            scene wall at fullscreen with white_fade
+            show addy disheveled
+            a "Oh my god, Moriah. Yeah okay maybe switch to the mini wall... I'll see ya."
 
 
         "Go to Apollo Cabin?":
@@ -574,7 +579,6 @@ label start:
             a "Hey Moriah!!"
             m "Samantha sent me here?"
             a "Got it, grab a weapon."
-            # BOW AND ARROW NOTIF
             a "Alright, let's go!"
             a "The game is starting, just remember no maiming. All arrows are safe so you're in the clear mostly. Just be careful."
             scene defense at fullscreen
@@ -642,7 +646,8 @@ label start:
                                 j "Hey Moriah! Just in time!"
                                 m "Hey! Sorry, a bit out of breath, ran here."
                                 j "No worries, haha! Help me here."
-                                # MINIGAMEEEE
+                                scene main camp at normal with white_fade
+                                show jasper happy
                                 j "Moriah... there's something over your head!"
                                 m "WOAH OH MY GOD! DOES THIS MEAN I'M FINALLY CLAIMED?"
                                 j "YES THIS IS AMAZING!!!"
